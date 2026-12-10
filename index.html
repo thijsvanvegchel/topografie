@@ -1176,10 +1176,6 @@ button.gekozen:disabled {
     background: linear-gradient(135deg, var(--turquoise), #2fc6d6);
 }
 
-#menu .menu-raster.deel-3 button {
-    background: linear-gradient(135deg, #ff7a2f, #ff9d3d);
-}
-
 #menu .toets-raster button,
 #menu .menu-raster.toets-raster button {
     background: linear-gradient(135deg, var(--paars), #9b5de5);
@@ -1523,32 +1519,15 @@ button.gekozen:disabled {
         </button>
     </div>
 
-    <h2 class="menu-kop">Deel 3 · Friesland</h2>
-
-    <div class="menu-raster drie deel-3">
-        <button onclick="startKaartQuiz('fr-steden')" data-onderdeel="kaart-fr-steden">
-            <span class="tegel-naam">Steden &amp; Elfsteden</span>
-        </button>
-        <button onclick="startKaartQuiz('fr-water')" data-onderdeel="kaart-fr-water">
-            <span class="tegel-naam">Water &amp; Eilanden</span>
-        </button>
-        <button onclick="startKaartQuiz('fr-gebieden')" data-onderdeel="kaart-fr-gebieden">
-            <span class="tegel-naam">Gebieden &amp; Buren</span>
-        </button>
-    </div>
-
     <h2 class="menu-kop">🎓 Toets jezelf</h2>
     <p class="legenda">Zoals op school: pas aan het eind zie je je cijfer en je fouten.</p>
 
-    <div class="menu-raster vier toets-raster">
+    <div class="menu-raster drie toets-raster">
         <button onclick="startToets('deel1')" data-toets="deel1">
             <span class="tegel-naam">Deel 1: Provincies en Hoofdsteden</span>
         </button>
         <button onclick="startToets('deel2')" data-toets="deel2">
             <span class="tegel-naam">Deel 2: Streken en Wateren</span>
-        </button>
-        <button onclick="startToets('deel3')" data-toets="deel3">
-            <span class="tegel-naam">Deel 3: Friesland</span>
         </button>
         <button onclick="startToets('alles')" data-toets="alles">
             <span class="tegel-naam">Alles door elkaar</span>
@@ -2193,53 +2172,6 @@ const rivierTips = {
     "De Lek": "Vianen ligt aan de Lek, net onder de stad Utrecht."
 };
 
-const ELFSTEDEN = "Een van de <strong>Elfsteden</strong> van de Elfstedentocht!";
-
-const friesTips = {
-    // Steden
-    "Leeuwarden": "Leeuwarden (in het Fries: Ljouwert) is de hoofdstad van Friesland. De Elfstedentocht begint en eindigt hier.",
-    "Sneek": "Sneek ligt midden tussen de meren en is bekend van de Waterpoort. " + ELFSTEDEN,
-    "IJlst": "IJlst is een piepklein stadje vlak onder Sneek. " + ELFSTEDEN,
-    "Sloten": "Sloten is de kleinste van de Elfsteden, met een molen en grachten. Het ligt bij het Slotermeer.",
-    "Stavoren": "Stavoren ligt helemaal in het zuidwesten aan het IJsselmeer en is de oudste stad van Friesland. " + ELFSTEDEN,
-    "Hindeloopen": "Hindeloopen ligt aan het IJsselmeer en is bekend van de vrolijk beschilderde meubels. " + ELFSTEDEN,
-    "Workum": "Workum ligt vlak bij het IJsselmeer, tussen Hindeloopen en Bolsward. " + ELFSTEDEN,
-    "Bolsward": "Bolsward ligt tussen Sneek en Harlingen in. " + ELFSTEDEN,
-    "Harlingen": "Harlingen is de havenstad aan de Waddenzee. Vanaf hier gaat de boot naar Vlieland en Terschelling. " + ELFSTEDEN,
-    "Franeker": "In Franeker staat het oudste nog werkende planetarium ter wereld, van Eise Eisinga. " + ELFSTEDEN,
-    "Dokkum": "Dokkum ligt in het noordoosten en is de noordelijkste van de Elfsteden.",
-    "Drachten": "Drachten ligt in het oosten van Friesland. Het is na Leeuwarden de grootste plaats van Friesland.",
-    "Heerenveen": "In Heerenveen staat Thialf, het beroemde schaatsstadion. Het ligt in het zuiden van Friesland.",
-    "Lemmer": "Lemmer ligt helemaal in het zuiden aan het IJsselmeer. Hier staat het Woudagemaal, een groot stoomgemaal dat werelderfgoed is.",
-
-    // Water
-    "Waddenzee": "De Waddenzee ligt tussen de Friese Waddeneilanden en het vasteland. Bij eb kun je er soms doorheen lopen: wadlopen!",
-    "IJsselmeer": "Het IJsselmeer ligt aan de westkant van Friesland, achter de Afsluitdijk.",
-    "Afsluitdijk": "De Afsluitdijk verbindt Friesland met Noord-Holland. Hij scheidt de Waddenzee van het IJsselmeer.",
-    "Lauwersmeer": "Het Lauwersmeer ligt helemaal in het noordoosten, op de grens van Friesland en Groningen.",
-    "Sneekermeer": "Het Sneekermeer ligt vlak bij Sneek. De naam zegt het al!",
-    "Tjeukemeer": "Het Tjeukemeer is het grote meer tussen Heerenveen en Lemmer.",
-    "Slotermeer": "Het Slotermeer ligt bij het stadje Sloten. De naam zegt het al!",
-
-    // Eilanden
-    "Vlieland": "Vier van de vijf Waddeneilanden horen bij Friesland (Texel hoort bij Noord-Holland). Vlieland is het meest westelijke Friese eiland: de V van TV-TAS.",
-    "Terschelling": "Terschelling is het langste Friese eiland, met de vuurtoren de Brandaris. Het is de T van TV-TAS (de tweede T, na Texel).",
-    "Ameland": "Ameland ligt boven Leeuwarden. De boot gaat vanuit Holwerd. Het is de A van TV-TAS.",
-    "Schiermonnikoog": "Schiermonnikoog is het kleinste bewoonde Waddeneiland en ligt het meest naar het oosten: de S van TV-TAS.",
-
-    // Gebieden
-    "Gaasterland": "Gaasterland is het bosrijke gebied in het zuidwesten van Friesland, met hoge kliffen langs het IJsselmeer.",
-    "Friese Wouden": "De Friese Wouden liggen in het oosten van Friesland. Daar zijn veel meer bossen en houtwallen dan in de rest.",
-    "De Alde Feanen": "De Alde Feanen is een Nationaal Park vol water en moeras, tussen Leeuwarden en Drachten.",
-
-    // Buurprovincies
-    "Groningen": "Groningen is de buurprovincie aan de oostkant, boven Drenthe.",
-    "Drenthe": "Drenthe grenst aan de zuidoostkant van Friesland.",
-    "Overijssel": "Overijssel grenst aan de zuidkant van Friesland, naast Flevoland.",
-    "Flevoland": "Flevoland grenst bij Lemmer aan Friesland. Dat stuk heet de Noordoostpolder.",
-    "Noord-Holland": "Noord-Holland ligt aan de overkant van het IJsselmeer. Via de Afsluitdijk rijd je erheen."
-};
-
 const WADDEN_RIJ = ["Texel", "Vlieland", "Terschelling", "Ameland", "Schiermonnikoog"];
 
 function stadTip(stad) {
@@ -2259,10 +2191,6 @@ function stadTip(stad) {
 function zoekTip(soort, categorie, vraag) {
     if (soort === "kaart") {
         const groep = vraag.soort || categorie;
-
-        if (groep.startsWith("fr")) {
-            return friesTips[vraag.antwoord] || "";
-        }
 
         if (groep === "eilanden") {
             const nummer = WADDEN_RIJ.indexOf(vraag.antwoord) + 1;
@@ -2903,59 +2831,6 @@ function terugNaarMenu() {
     ]
 };
 
-// ===== Deel 3: Friesland (kaart: afbeeldingen/kaart-friesland.jpeg) =====
-kaartVragen.frSteden = [
-        { antwoord: "Leeuwarden", x: 51.0, y: 37.9 },
-        { antwoord: "Sneek", x: 45.0, y: 54.7 },
-        { antwoord: "IJlst", x: 43.3, y: 57.1 },
-        { antwoord: "Sloten", x: 44.6, y: 68.3 },
-        { antwoord: "Stavoren", x: 31.7, y: 70.0 },
-        { antwoord: "Hindeloopen", x: 33.5, y: 64.3 },
-        { antwoord: "Workum", x: 35.5, y: 60.4 },
-        { antwoord: "Bolsward", x: 39.1, y: 52.0 },
-        { antwoord: "Harlingen", x: 33.6, y: 41.4 },
-        { antwoord: "Franeker", x: 39.4, y: 40.0 },
-        { antwoord: "Dokkum", x: 59.8, y: 25.1 },
-        { antwoord: "Drachten", x: 64.7, y: 46.4 },
-        { antwoord: "Heerenveen", x: 56.9, y: 61.3 },
-        { antwoord: "Lemmer", x: 47.7, y: 73.1 }
-];
-
-kaartVragen.frWateren = [
-        { antwoord: "Waddenzee", x: 39.5, y: 25.8 },
-        { antwoord: "IJsselmeer", x: 29.1, y: 73.6 },
-        { antwoord: "Afsluitdijk", x: 22.9, y: 59.1 },
-        { antwoord: "Lauwersmeer", x: 68.8, y: 21.3 },
-        { antwoord: "Sneekermeer", x: 48.3, y: 56.9 },
-        { antwoord: "Tjeukemeer", x: 51.1, y: 71.4 },
-        { antwoord: "Slotermeer", x: 45.7, y: 66.4 }
-];
-
-kaartVragen.frEilanden = [
-        { antwoord: "Vlieland", x: 13.9, y: 34.0 },
-        { antwoord: "Terschelling", x: 30.3, y: 19.4 },
-        { antwoord: "Ameland", x: 49.2, y: 13.5 },
-        { antwoord: "Schiermonnikoog", x: 67.2, y: 9.6 }
-];
-
-kaartVragen.frGebieden = [
-        { antwoord: "Gaasterland", x: 38.5, y: 70.1 },
-        { antwoord: "Friese Wouden", x: 70.3, y: 54.7 },
-        { antwoord: "De Alde Feanen", x: 57.0, y: 44.6 },
-        { antwoord: "Groningen", x: 80.2, y: 26.7 },
-        { antwoord: "Drenthe", x: 83.2, y: 65.9 },
-        { antwoord: "Overijssel", x: 67.8, y: 91.3 },
-        { antwoord: "Flevoland", x: 49.7, y: 87.3 },
-        { antwoord: "Noord-Holland", x: 13.4, y: 79.3 }
-];
-
-// Water en eilanden samen; foute antwoorden uit dezelfde groep
-kaartVragen["fr-water"] = ["frWateren", "frEilanden"].flatMap(
-    soort => kaartVragen[soort].map(vraag => ({ ...vraag, soort }))
-);
-kaartVragen["fr-steden"] = kaartVragen.frSteden;
-kaartVragen["fr-gebieden"] = kaartVragen.frGebieden;
-
 // De hele toets: alle wateren, eilanden en streken door elkaar.
 // "soort" zorgt dat de foute antwoorden uit dezelfde groep komen.
 kaartVragen.toets = ["wateren", "eilanden", "streken"].flatMap(
@@ -2965,7 +2840,6 @@ kaartVragen.toets = ["wateren", "eilanden", "streken"].flatMap(
 // Welke kaart bij welk onderdeel hoort
 const KAART_PROVINCIES = "afbeeldingen/kaart-nederland.jpeg";
 const KAART_TOETS = "afbeeldingen/kaart-nederland-2.jpeg";
-const KAART_FRIESLAND = "afbeeldingen/kaart-friesland.jpeg";
 
 const kaartAfbeeldingen = {
     provincies: KAART_PROVINCIES,
@@ -2973,17 +2847,13 @@ const kaartAfbeeldingen = {
     wateren: KAART_TOETS,
     eilanden: KAART_TOETS,
     streken: KAART_TOETS,
-    toets: KAART_TOETS,
-    "fr-steden": KAART_FRIESLAND,
-    "fr-water": KAART_FRIESLAND,
-    "fr-gebieden": KAART_FRIESLAND
+    toets: KAART_TOETS
 };
 
 // Breedte gedeeld door hoogte van elke kaart (voor de schermindeling)
 const kaartVerhoudingen = {
     [KAART_PROVINCIES]: 1676 / 1853,
-    [KAART_TOETS]: 1080 / 1280,
-    [KAART_FRIESLAND]: 865 / 640
+    [KAART_TOETS]: 1080 / 1280
 };
 
 function zetKaartVerhouding() {
@@ -3008,10 +2878,7 @@ const kaartTeksten = {
     wateren: "Welk water (of welke dijk) wordt aangegeven?",
     eilanden: "Welk Waddeneiland wordt aangegeven? Tip: onthoud TV-TAS!",
     streken: "Welke streek of welk land wordt aangegeven?",
-    toets: "Wat wordt er aangegeven?",
-    "fr-steden": "Welke Friese stad wordt aangegeven?",
-    "fr-water": "Welk water of welk eiland wordt aangegeven?",
-    "fr-gebieden": "Welk gebied of welke buurprovincie wordt aangegeven?"
+    toets: "Wat wordt er aangegeven?"
 };
 
 let kaartCategorie = "provincies";
@@ -3129,8 +2996,7 @@ function werkKaartTekstenBij() {
         document.getElementById("wisselKaartVragen");
 
     const kaartTitels = {
-        [KAART_TOETS]: "🗺️ Streken en wateren",
-        [KAART_FRIESLAND]: "🗺️ Friesland"
+        [KAART_TOETS]: "🗺️ Streken en wateren"
     };
 
     document.getElementById("kaartTitel").textContent =
@@ -3425,7 +3291,6 @@ document.getElementById("kaartAntwoorden").innerHTML = "";
 const TOETS_DELEN = {
     deel1: { titel: "Deel 1: Provincies en Hoofdsteden", aantal: 30 },
     deel2: { titel: "Deel 2: Streken en Wateren", aantal: 33 },
-    deel3: { titel: "Deel 3: Friesland", aantal: 33 },
     alles: { titel: "Alles door elkaar", aantal: 40 }
 };
 
@@ -3435,10 +3300,7 @@ const toetsKaartTeksten = {
     steden: ["Welke stad wordt aangegeven?", "Stad op de kaart"],
     wateren: ["Welk water (of welke dijk) wordt aangegeven?", "Water op de kaart"],
     eilanden: ["Welk Waddeneiland wordt aangegeven?", "Waddeneiland op de kaart"],
-    streken: ["Welke streek of welk land wordt aangegeven?", "Streek op de kaart"],
-    "fr-steden": ["Welke Friese stad wordt aangegeven?", "Friese stad op de kaart"],
-    "fr-water": ["Welk water of welk eiland wordt aangegeven?", "Fries water of eiland op de kaart"],
-    "fr-gebieden": ["Welk gebied of welke buurprovincie wordt aangegeven?", "Gebied of buurprovincie op de kaart"]
+    streken: ["Welke streek of welk land wordt aangegeven?", "Streek op de kaart"]
 };
 
 let toetsDeel = null;
@@ -3504,11 +3366,6 @@ function maakToetsVragen(deel) {
         kaartDeel("streken");
     }
 
-    if (deel === "deel3") {
-        kaartDeel("fr-steden");
-        kaartDeel("fr-water");
-        kaartDeel("fr-gebieden");
-    }
 
     return shuffle(lijst).slice(0, Math.min(TOETS_DELEN[deel].aantal, lijst.length));
 }
