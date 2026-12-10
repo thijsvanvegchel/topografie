@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Topografie voor Eefje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 
 <style>
 
@@ -946,6 +949,500 @@ button.gekozen:disabled {
         margin-top: 10px;
     }
 }
+
+/* =====================================================
+   MEIDENBLAD-STIJL
+   Vrolijk roze en turquoise, dikke ronde koppen,
+   stickers en stippen. Deze laag staat bovenop de rest.
+   ===================================================== */
+
+:root {
+    --roze: #e5007d;
+    --roze-licht: #ffe1f0;
+    --roze-zacht: #ff7ab8;
+    --turquoise: #00a9bd;
+    --turquoise-licht: #d9f6f9;
+    --paars: #7b3fc4;
+    --geel: #ffd51f;
+    --inkt: #3d0f38;
+    --inkt-zacht: #7a4a73;
+    --wit: #ffffff;
+}
+
+body {
+    font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+    color: var(--inkt);
+    background-color: #ffd0e7;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.75) 3px, transparent 3.5px),
+        linear-gradient(160deg, #ffc2df 0%, #ffd9ec 45%, #c9f1f5 100%);
+    background-size: 26px 26px, 100% 100%;
+    background-attachment: fixed;
+}
+
+h1, h2, .province, .cijfer, .kop-klein, .sticker, .reeks-melding,
+.sterren-groot, button, .geluid-knop {
+    font-family: 'Fredoka', 'Nunito', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Witte "pagina" met een stevige roze schaduw, als een uitgeknipte sticker */
+.quiz-box {
+    position: relative;
+    background: var(--wit);
+    color: var(--inkt);
+    border: 3px solid var(--inkt);
+    border-radius: 28px;
+    box-shadow: 8px 8px 0 var(--roze);
+}
+
+h1 {
+    color: var(--roze);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.province {
+    color: var(--roze);
+    font-weight: 700;
+}
+
+/* ---------- Kop van het menu ---------- */
+
+.kop-band {
+    margin: -6px -6px 10px;
+    padding: 14px 16px 12px;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.22) 2px, transparent 2.5px) 0 0 / 16px 16px,
+        linear-gradient(135deg, var(--roze) 0%, #ff3d9a 100%);
+    color: var(--wit);
+}
+
+.kop-klein {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--geel);
+    color: var(--inkt);
+    font-size: 0.95em;
+    font-weight: 600;
+    transform: rotate(-3deg);
+}
+
+#menu .kop-band h1 {
+    margin: 4px 0 2px;
+    color: var(--wit);
+    font-size: clamp(1.9em, 5vw, 2.8em);
+    line-height: 1.05;
+    text-shadow: 3px 3px 0 var(--inkt);
+}
+
+.kop-onder {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9em;
+    opacity: 0.95;
+}
+
+.sticker {
+    position: absolute;
+    top: -18px;
+    left: -14px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    border: 3px solid var(--inkt);
+    border-radius: 50%;
+    background: var(--geel);
+    color: var(--inkt);
+    font-size: 0.95em;
+    font-weight: 700;
+    line-height: 1.05;
+    transform: rotate(-14deg);
+    box-shadow: 3px 3px 0 var(--inkt);
+    pointer-events: none;
+}
+
+.geluid-knop,
+.geluid-knop:hover {
+    z-index: 2;
+    background: var(--wit);
+    color: var(--inkt);
+    border: 2px solid var(--inkt);
+    box-shadow: 2px 2px 0 var(--inkt);
+    transform: none;
+}
+
+.sterren-totaal {
+    color: var(--inkt);
+    font-weight: 700;
+}
+
+.legenda,
+.menu-label {
+    color: var(--inkt-zacht);
+}
+
+/* Koppen per deel als tijdschriftrubriek */
+.menu-kop {
+    color: var(--inkt);
+    border-top: 3px dashed #f6b3d6;
+}
+
+/* ---------- Knoppen ---------- */
+
+button {
+    background: linear-gradient(135deg, var(--roze), #ff3d9a);
+    color: var(--wit);
+    border: 2px solid var(--inkt);
+    border-radius: 16px;
+    font-weight: 600;
+    box-shadow: 3px 3px 0 var(--inkt);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #ff3d9a, var(--roze-zacht));
+    box-shadow: 4px 5px 0 var(--inkt);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--inkt);
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button:focus-visible,
+.schrijfveld:focus-visible {
+    outline: 3px solid var(--geel);
+    outline-offset: 2px;
+}
+
+.secondary-button,
+.secondary-button:hover {
+    background: var(--wit);
+    color: var(--inkt);
+}
+
+.correct,
+button.correct,
+button.correct:disabled {
+    background: #22a55b !important;
+    color: var(--wit) !important;
+}
+
+.incorrect,
+button.incorrect,
+button.incorrect:disabled {
+    background: #e23b4e !important;
+    color: var(--wit) !important;
+}
+
+button.gekozen,
+button.gekozen:disabled {
+    background: linear-gradient(135deg, var(--paars), #a066e6) !important;
+}
+
+/* Kiezen / Zelf schrijven / Afwisselend */
+.modus-keuze button,
+#menu .modus-keuze button {
+    background: var(--wit);
+    color: var(--inkt);
+    box-shadow: 2px 2px 0 var(--inkt);
+}
+
+.modus-keuze button:hover {
+    background: var(--roze-licht);
+    box-shadow: 3px 3px 0 var(--inkt);
+}
+
+.modus-keuze button.actief,
+#menu .modus-keuze button.actief {
+    background: var(--geel);
+    color: var(--inkt);
+}
+
+/* Elk deel een eigen kleur, zoals rubrieken in een blad */
+#menu .menu-raster.deel-1 button {
+    background: linear-gradient(135deg, var(--roze), #ff3d9a);
+}
+
+#menu .menu-raster.deel-2 button {
+    background: linear-gradient(135deg, var(--turquoise), #2fc6d6);
+}
+
+#menu .toets-raster button,
+#menu .menu-raster.toets-raster button {
+    background: linear-gradient(135deg, var(--paars), #9b5de5);
+}
+
+#menu .menu-raster button:hover {
+    filter: brightness(1.08);
+}
+
+#menu .prestatie {
+    font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+}
+
+/* ---------- Kaart ---------- */
+
+#kaartContainer {
+    border: 3px solid var(--inkt);
+    border-radius: 20px;
+    box-shadow: 5px 5px 0 var(--turquoise);
+}
+
+#kaartMarkering {
+    background-color: var(--roze);
+    box-shadow:
+        0 0 0 5px rgba(229, 0, 125, 0.35),
+        0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+#zoomLabel {
+    background: var(--inkt);
+}
+
+/* ---------- Antwoorden en feedback ---------- */
+
+.schrijfveld {
+    border: 3px solid var(--inkt);
+    border-radius: 16px;
+    color: var(--inkt);
+    font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+    font-weight: 700;
+}
+
+.schrijfveld:focus {
+    border-color: var(--roze);
+}
+
+#kaartInstructie,
+#toetsInstructie {
+    color: var(--inkt);
+}
+
+#feedback,
+#kaartFeedback,
+#toetsFeedback {
+    color: var(--inkt);
+}
+
+#score,
+#kaartScore,
+#toetsScore {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--turquoise-licht);
+    color: var(--inkt);
+    font-weight: 700;
+}
+
+/* Leeg scorevak (op het uitslagscherm) niet tonen */
+#toetsScore:not(:has(span:not(:empty))) {
+    display: none;
+}
+
+.tip {
+    background: #fff6c9;
+    border: 2px dashed #e7b400;
+    color: var(--inkt);
+    border-radius: 16px;
+    transform: rotate(-0.6deg);
+}
+
+.reeks-melding {
+    background: var(--geel);
+    color: var(--inkt);
+    border: 2px solid var(--inkt);
+    box-shadow: 2px 2px 0 var(--inkt);
+}
+
+.hint {
+    color: var(--inkt-zacht);
+}
+
+.cijfer {
+    border: 3px solid var(--inkt);
+    box-shadow: 4px 4px 0 var(--inkt);
+}
+
+.cijfer.voldoende {
+    background: #22a55b;
+}
+
+.cijfer.onvoldoende {
+    background: #e23b4e;
+}
+
+.cijfer-label,
+.fout-vraag {
+    color: var(--inkt-zacht);
+}
+
+.fouten-overzicht {
+    background: var(--roze-licht);
+    border: 2px solid #f6b3d6;
+    border-radius: 16px;
+}
+
+.fouten-overzicht li {
+    border-top-color: #f6b3d6;
+}
+
+@media (max-width: 600px) {
+    .quiz-box {
+        border-width: 2px;
+        box-shadow: 5px 5px 0 var(--roze);
+    }
+
+    .sticker {
+        top: -10px;
+        left: -6px;
+        width: 62px;
+        height: 62px;
+        font-size: 0.75em;
+    }
+
+    .kop-band {
+        margin: 0 0 8px;
+        padding: 12px 10px 10px;
+    }
+
+    #menu .kop-band h1 {
+        padding: 0;
+        margin-top: 4px;
+        text-shadow: 2px 2px 0 var(--inkt);
+    }
+
+    button {
+        box-shadow: 2px 2px 0 var(--inkt);
+    }
+}
+
+/* ---------- Met je vinger schrijven ---------- */
+
+#answers .vinger-blok,
+#kaartAntwoorden .vinger-blok,
+#toetsAntwoorden .vinger-blok {
+    grid-column: 1 / -1;
+}
+
+.vinger-uitleg {
+    margin-bottom: 6px;
+    font-weight: 700;
+    color: var(--inkt);
+}
+
+/* Schrijfvak als een gelinieerd schriftje */
+.vinger-doek {
+    display: block;
+    width: 100%;
+    height: 150px;
+    border: 3px solid var(--inkt);
+    border-radius: 16px;
+    background-color: #fffdf6;
+    background-image:
+        linear-gradient(to bottom, transparent 47%, #f7c3dd 47%, #f7c3dd 49%, transparent 49%),
+        linear-gradient(to bottom, transparent 77%, #9fd8e0 77%, #9fd8e0 79%, transparent 79%);
+    box-shadow: 3px 3px 0 var(--turquoise);
+    touch-action: none;
+    cursor: crosshair;
+}
+
+.vinger-doek.vast {
+    cursor: default;
+    opacity: 0.9;
+}
+
+.vinger-knoppen,
+.vinger-oordeel {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.vinger-oordeel {
+    grid-template-columns: 1fr 1fr;
+}
+
+.vinger-knoppen button,
+.vinger-oordeel button {
+    margin: 0;
+}
+
+.vinger-knoppen[hidden],
+.vinger-check[hidden] {
+    display: none;
+}
+
+.vinger-check {
+    margin-top: 10px;
+}
+
+.vinger-vraag {
+    margin: 6px 0 4px;
+    font-weight: 700;
+    color: var(--inkt-zacht);
+}
+
+.vinger-antwoord {
+    display: inline-block;
+    margin: 2px 0 6px;
+    padding: 4px 20px;
+    border: 3px solid var(--inkt);
+    border-radius: 14px;
+    background: var(--geel);
+    color: var(--inkt);
+    font-family: 'Fredoka', 'Nunito', 'Segoe UI', Arial, sans-serif;
+    font-size: 1.6em;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 var(--inkt);
+}
+
+/* Vier manieren van antwoorden */
+#menu .modus-keuze button {
+    flex: 1 1 0;
+}
+
+@media (max-width: 600px) {
+    .modus-keuze,
+    #menu .modus-keuze {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .vinger-doek {
+        height: 130px;
+    }
+
+    .vinger-antwoord {
+        font-size: 1.35em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #kaartMarkering,
+    .reeks-melding,
+    .sterren-groot,
+    .cijfer {
+        animation: none;
+    }
+
+    button,
+    button:hover {
+        transition: none;
+        transform: none;
+    }
+}
 </style>
 
 </head>
@@ -957,12 +1454,18 @@ button.gekozen:disabled {
         🔊 Geluid aan
     </button>
 
-    <h1>🇳🇱 Eefjes Topografie</h1>
+    <div class="sticker">Test<br>jezelf!</div>
+
+    <div class="kop-band">
+        <span class="kop-klein">Het grote</span>
+        <h1>Topo-boek van Eefje</h1>
+        <span class="kop-onder">Kaarten · Quizzen · Sterren verdienen</span>
+    </div>
 
     <p id="sterrenTotaal" class="sterren-totaal"></p>
     <p class="legenda">
         <span class="heel">Alles goed = medaille:</span>
-        <span class="heel">🥉 kiezen · 🥈 afwisselend · 🥇 schrijven</span>
+        <span class="heel">🥉 kiezen · 🥈 afwisselend · 🥇 typen of met je vinger</span>
     </p>
 
     <p class="menu-label">Hoe wil je antwoorden?</p>
@@ -977,11 +1480,14 @@ button.gekozen:disabled {
         <button type="button" data-modus="afwisselend" onclick="kiesModus('afwisselend')">
             🔀 Afwisselend
         </button>
+        <button type="button" data-modus="vinger" onclick="kiesModus('vinger')">
+            ✍️ Met je vinger
+        </button>
     </div>
 
     <h2 class="menu-kop eerste">Deel 1 · Provincies en Hoofdsteden</h2>
 
-    <div class="menu-raster">
+    <div class="menu-raster deel-1">
         <button onclick="startKaartQuiz()" data-onderdeel="kaart-provincies,kaart-steden">
             <span class="tegel-naam">Kaart van Nederland</span>
         </button>
@@ -1001,7 +1507,7 @@ button.gekozen:disabled {
 
     <h2 class="menu-kop">Deel 2 · Streken en Wateren</h2>
 
-    <div class="menu-raster drie">
+    <div class="menu-raster drie deel-2">
         <button onclick="startKaartQuiz('wateren')" data-onderdeel="kaart-wateren">
             <span class="tegel-naam">Wateren</span>
         </button>
@@ -1163,7 +1669,7 @@ function kiesModus(modus) {
 }
 
 function isSchrijfVraag() {
-    if (antwoordModus === "schrijven") return true;
+    if (antwoordModus === "schrijven" || antwoordModus === "vinger") return true;
     if (antwoordModus === "afwisselend") return Math.random() < 0.5;
     return false;
 }
@@ -1219,8 +1725,158 @@ function beoordeelGeschreven(invoer, juist) {
     return kleinsteAfstand <= marge ? "bijna" : "fout";
 }
 
+// ===== Met je vinger schrijven =====
+// Eefje schrijft het antwoord met haar vinger (of muis of pen).
+// Daarna ziet ze het goede antwoord en kijkt ze zelf na.
+function maakVingerveld(container, juist, klaar, opties = {}) {
+    container.innerHTML = "";
+
+    const blok = document.createElement("div");
+    blok.className = "vinger-blok volle-breedte";
+    blok.innerHTML =
+        "<div class='vinger-uitleg'>✍️ Schrijf je antwoord met je vinger</div>" +
+        "<canvas class='vinger-doek' aria-label='Schrijfvak: schrijf hier je antwoord met je vinger'></canvas>" +
+        "<div class='vinger-knoppen'>" +
+            "<button type='button' class='secondary-button vinger-wis'>Wissen</button>" +
+            "<button type='button' class='vinger-klaar' disabled>Klaar ✓</button>" +
+        "</div>" +
+        "<div class='vinger-check' hidden></div>";
+
+    container.appendChild(blok);
+
+    const doek = blok.querySelector(".vinger-doek");
+    const wisKnop = blok.querySelector(".vinger-wis");
+    const klaarKnop = blok.querySelector(".vinger-klaar");
+    const knoppenRij = blok.querySelector(".vinger-knoppen");
+    const check = blok.querySelector(".vinger-check");
+    const pen = doek.getContext("2d");
+
+    let tekent = false;
+    let getekend = false;
+    let afgerond = false;
+    let vorige = null;
+
+    function maatZetten() {
+        const vak = doek.getBoundingClientRect();
+        const dichtheid = window.devicePixelRatio || 1;
+
+        doek.width = Math.max(1, Math.round(vak.width * dichtheid));
+        doek.height = Math.max(1, Math.round(vak.height * dichtheid));
+
+        pen.setTransform(dichtheid, 0, 0, dichtheid, 0, 0);
+        pen.lineWidth = 4.5;
+        pen.lineCap = "round";
+        pen.lineJoin = "round";
+        pen.strokeStyle = "#3d0f38";
+        pen.fillStyle = "#3d0f38";
+    }
+
+    maatZetten();
+
+    function punt(e) {
+        const vak = doek.getBoundingClientRect();
+        return { x: e.clientX - vak.left, y: e.clientY - vak.top };
+    }
+
+    doek.addEventListener("pointerdown", function (e) {
+        if (afgerond) return;
+        e.preventDefault();
+
+        try { doek.setPointerCapture(e.pointerId); } catch (fout) { /* niet erg */ }
+
+        tekent = true;
+        vorige = punt(e);
+
+        // Een stip, zodat ook een puntje (zoals bij de i) zichtbaar is
+        pen.beginPath();
+        pen.arc(vorige.x, vorige.y, 2.2, 0, Math.PI * 2);
+        pen.fill();
+
+        getekend = true;
+        klaarKnop.disabled = false;
+    });
+
+    doek.addEventListener("pointermove", function (e) {
+        if (!tekent) return;
+        e.preventDefault();
+
+        const nu = punt(e);
+
+        pen.beginPath();
+        pen.moveTo(vorige.x, vorige.y);
+        pen.lineTo(nu.x, nu.y);
+        pen.stroke();
+
+        vorige = nu;
+    });
+
+    function stopTekenen() {
+        tekent = false;
+    }
+
+    doek.addEventListener("pointerup", stopTekenen);
+    doek.addEventListener("pointercancel", stopTekenen);
+    doek.addEventListener("pointerleave", stopTekenen);
+
+    wisKnop.addEventListener("click", function () {
+        pen.clearRect(0, 0, doek.width, doek.height);
+        getekend = false;
+        klaarKnop.disabled = true;
+    });
+
+    klaarKnop.addEventListener("click", function () {
+        if (!getekend || afgerond) return;
+
+        afgerond = true;
+        doek.classList.add("vast");
+        knoppenRij.hidden = true;
+
+        check.hidden = false;
+        check.innerHTML =
+            "<div class='vinger-vraag'>Vergelijk met het goede antwoord:</div>" +
+            "<div class='vinger-antwoord'>" + maakVeilig(juist) + "</div>" +
+            "<div class='vinger-vraag'>Had je het goed geschreven, ook de spelling?</div>" +
+            "<div class='vinger-oordeel'>" +
+                "<button type='button' class='vinger-goed'>✅ Ja, goed!</button>" +
+                "<button type='button' class='vinger-fout'>❌ Nee, nog niet</button>" +
+            "</div>";
+
+        check.querySelector(".vinger-goed")
+            .addEventListener("click", function () { afronden("goed", this); });
+        check.querySelector(".vinger-fout")
+            .addEventListener("click", function () { afronden("fout", this); });
+
+        check.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+
+    function afronden(uitslag, knop) {
+        check.querySelectorAll("button").forEach(b => { b.disabled = true; });
+
+        knop.classList.add(
+            opties.verbergUitslag
+                ? "gekozen"
+                : (uitslag === "goed" ? "correct" : "incorrect")
+        );
+
+        klaar(uitslag, "");
+    }
+}
+
+// Getypte of gegeven tekst veilig tonen
+function maakVeilig(tekst) {
+    const div = document.createElement("div");
+    div.textContent = tekst;
+    return div.innerHTML;
+}
+
 // Maakt een tekstvak met een knop "Controleer"
 function maakSchrijfveld(container, juist, klaar, opties = {}) {
+    // Met je vinger schrijven: tekenvak in plaats van typen
+    if (antwoordModus === "vinger") {
+        maakVingerveld(container, juist, klaar, opties);
+        return;
+    }
+
     container.innerHTML = "";
 
     const veld = document.createElement("input");
@@ -1602,7 +2258,7 @@ function sterrenVoor(percentage) {
 
 // Medaille hangt af van hoe ze antwoordde
 function medailleVoorModus() {
-    return { kiezen: 1, afwisselend: 2, schrijven: 3 }[antwoordModus] || 1;
+    return { kiezen: 1, afwisselend: 2, schrijven: 3, vinger: 3 }[antwoordModus] || 1;
 }
 
 function sterrenHtml(aantal) {
@@ -2339,10 +2995,12 @@ function werkKaartTekstenBij() {
     const wisselknop =
         document.getElementById("wisselKaartVragen");
 
+    const kaartTitels = {
+        [KAART_TOETS]: "🗺️ Streken en wateren"
+    };
+
     document.getElementById("kaartTitel").textContent =
-        (kaartAfbeeldingen[kaartCategorie] === KAART_TOETS
-            ? "🗺️ Streken en wateren"
-            : "🗺️ Kaart van Nederland") +
+        (kaartTitels[kaartAfbeeldingen[kaartCategorie]] || "🗺️ Kaart van Nederland") +
         (kaartHerhaalRonde ? " – 🔁 foutjes" : "");
 
     instructie.textContent = kaartTeksten[kaartCategorie];
@@ -2663,7 +3321,6 @@ function maakToetsVragen(deel) {
 
     function kaartDeel(categorie) {
         const [instructie, label] = toetsKaartTeksten[categorie];
-        const pool = kaartVragen[categorie].map(v => v.antwoord);
 
         kaartVragen[categorie].forEach(v => lijst.push({
             soort: "kaart",
@@ -2674,7 +3331,7 @@ function maakToetsVragen(deel) {
             vraag: "",
             label,
             antwoord: v.antwoord,
-            pool,
+            pool: kaartVragen[v.soort || categorie].map(q => q.antwoord),
             tip: () => zoekTip("kaart", categorie, v)
         }));
     }
@@ -2694,7 +3351,7 @@ function maakToetsVragen(deel) {
         }));
     }
 
-    if (deel !== "deel2") {
+    if (deel === "deel1" || deel === "alles") {
         kaartDeel("provincies");
         kaartDeel("steden");
         tekstDeel("provincies");
@@ -2703,11 +3360,12 @@ function maakToetsVragen(deel) {
         tekstDeel("vliegvelden");
     }
 
-    if (deel !== "deel1") {
+    if (deel === "deel2" || deel === "alles") {
         kaartDeel("wateren");
         kaartDeel("eilanden");
         kaartDeel("streken");
     }
+
 
     return shuffle(lijst).slice(0, Math.min(TOETS_DELEN[deel].aantal, lijst.length));
 }
@@ -2950,12 +3608,6 @@ function toonToetsUitslag() {
     toetsOefenFout = fouten.map(r => r.item);
 }
 
-// Getypte tekst veilig tonen
-function maakVeilig(tekst) {
-    const div = document.createElement("div");
-    div.textContent = tekst;
-    return div.innerHTML;
-}
 
 function startToetsFoutjes() {
     toetsLijst = shuffle(toetsOefenFout);
@@ -3049,7 +3701,7 @@ werkMenuBij();
     }
 
     kiesModus(
-        ["kiezen", "schrijven", "afwisselend"].includes(opgeslagen)
+        ["kiezen", "schrijven", "afwisselend", "vinger"].includes(opgeslagen)
             ? opgeslagen
             : "kiezen"
     );
